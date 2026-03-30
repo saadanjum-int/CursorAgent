@@ -1,0 +1,60 @@
+{
+  "pipelineName": "pipeline-template",
+  "stages": [
+    {
+      "id": "frontend",
+      "role": "frontend-engineer",
+      "stageInstructions": "Replace with your frontend stage instructions. Include strict scope + required pages/components.",
+      "handoffSections": [
+        "Summary",
+        "FilesChanged",
+        "WhatWasImplemented",
+        "VerificationNotes",
+        "OpenQuestionsForNext"
+      ],
+      "handoffContractText": "In VerificationNotes, include build/boot status and any integration uncertainty."
+    },
+    {
+      "id": "backend",
+      "role": "backend-engineer",
+      "stageInstructions": "Replace with your backend stage instructions. Include required API routes and payload shapes.",
+      "handoffSections": [
+        "Summary",
+        "FilesChanged",
+        "WhatWasImplemented",
+        "VerificationNotes",
+        "OpenQuestionsForNext"
+      ],
+      "handoffContractText": "In VerificationNotes, explicitly list request/response JSON shapes for any endpoints."
+    },
+    {
+      "id": "qa",
+      "role": "qa-engineer",
+      "stageInstructions": "Replace with your QA stage instructions. Run the build + verify critical routes.",
+      "handoffSections": [
+        "Summary",
+        "FilesChanged",
+        "WhatWasImplemented",
+        "VerificationNotes",
+        "OpenQuestionsForNext",
+        "OVERALL_STATUS"
+      ],
+      "handoffContractText": "In OVERALL_STATUS, set exactly one line: OVERALL: READY or OVERALL: NOT_READY."
+    },
+    {
+      "id": "security",
+      "role": "security-engineer",
+      "stageInstructions": "Replace with your security stage instructions. Scan for secrets + obvious injection risks.",
+      "handoffSections": [
+        "Summary",
+        "FilesChanged",
+        "WhatWasImplemented",
+        "VerificationNotes",
+        "OpenQuestionsForNext",
+        "SECURITY_STATUS"
+      ],
+      "handoffContractText": "In SECURITY_STATUS, set exactly one line: SECURITY: READY or SECURITY: NOT_READY."
+    }
+  ]
+}
+

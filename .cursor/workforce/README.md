@@ -3,7 +3,7 @@
 This folder contains a “team lead” orchestrator that runs a Ralph-loop style pipeline using `git worktree` isolation.
 
 The pipeline is:
-`frontend-engineer -> backend-engineer -> qa-engineer -> security-engineer`
+`ecom-frontend-engineer -> ecom-backend-engineer -> ecom-qa-engineer -> ecom-security-engineer`
 
 Each worker:
 1. Works inside its own worktree (separate branch).
@@ -50,4 +50,24 @@ And stage-specific status sections:
 - Security stage: `SECURITY_STATUS` must contain `SECURITY: READY` or `SECURITY: NOT_READY`
 
 The runner will loop up to `--max-passes` until QA and Security are both “READY”.
+
+## Team Lead UI workflow (no Cursor CLI)
+If your environment can’t run the Cursor CLI automatically, you can run the same loop with Cursor UI:
+
+1. Create a shared handoff folder (outside git worktrees), for example:
+   ```bash
+   mkdir -p /tmp/cursor-workforce/ecommerce-001/handoff
+   ```
+2. Start 4 worker agents in Cursor (each in its own worktree/instance) using these roles:
+   - `/ecom-frontend-engineer`
+   - `/ecom-backend-engineer`
+   - `/ecom-qa-engineer`
+   - `/ecom-security-engineer`
+3. In a separate chat, run the Team Lead agent:
+   - `/workforce-team-lead`
+   - Provide the `TASK` (what you want built) and the same `SESSION_ID`
+   - Optionally set `PIPELINE` and `EDIT_SCOPE` if your app is not under `web/**`
+4. Copy the `PROMPT_FOR_AGENT:` text from the Team Lead output into the corresponding worker agent run.
+5. Repeat step 4 after each worker writes its handoff file, until the Team Lead outputs:
+   - `NEXT_STAGE: DONE`
 

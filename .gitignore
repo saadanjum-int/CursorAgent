@@ -10,3 +10,5 @@ coverage/
 .env.*
 .DS_Store
 .cursor/workforce/**/worktrees/
+.cursor/workforce/sessions/
+.cursor/workforce/**/handoff/
