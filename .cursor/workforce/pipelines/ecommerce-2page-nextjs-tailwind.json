@@ -1,0 +1,60 @@
+{
+  "pipelineName": "ecommerce-2page-nextjs-tailwind",
+  "stages": [
+    {
+      "id": "frontend",
+      "role": "frontend-engineer",
+      "stageInstructions": "Scaffold a Next.js + Tailwind app under web/. Create exactly 2 user-facing pages: (1) / (Home) showing a product grid with an 'Add to cart' button per product, and (2) /checkout showing a cart summary + a checkout form mock. Use the App Router. Keep cart state simple (client-side state is fine) but ensure it aligns with the backend /api/products and /api/checkout endpoints. Add minimal, clean Tailwind styling.",
+      "handoffSections": [
+        "Summary",
+        "FilesChanged",
+        "WhatWasImplemented",
+        "VerificationNotes",
+        "OpenQuestionsForNext"
+      ],
+      "handoffContractText": "In VerificationNotes, include whether the app boots locally (if you ran dev or build) and call out any integration uncertainty with backend."
+    },
+    {
+      "id": "backend",
+      "role": "backend-engineer",
+      "stageInstructions": "Implement Next.js API routes in web/ so the UI can fetch data. Create /api/products (returns a small static product list) and /api/checkout (validates checkout request shape and returns a mock success payload). Ensure response payloads are consistent with what the frontend expects. Add any shared TS types needed to keep payload shapes consistent.",
+      "handoffSections": [
+        "Summary",
+        "FilesChanged",
+        "WhatWasImplemented",
+        "VerificationNotes",
+        "OpenQuestionsForNext"
+      ],
+      "handoffContractText": "In VerificationNotes, explicitly list the request/response JSON shapes used by /api/products and /api/checkout (example payloads)."
+    },
+    {
+      "id": "qa",
+      "role": "qa-engineer",
+      "stageInstructions": "Run verification for the generated website in web/. At minimum run: npm install (if needed) and npm run build. If lint/test scripts exist, run them too. Capture any build/test errors and fix any failures if possible, otherwise report them clearly. The goal is: app builds successfully and routes work: / and /checkout.",
+      "handoffSections": [
+        "Summary",
+        "FilesChanged",
+        "WhatWasImplemented",
+        "VerificationNotes",
+        "OpenQuestionsForNext",
+        "OVERALL_STATUS"
+      ],
+      "handoffContractText": "In OVERALL_STATUS, set exactly: OVERALL: READY if the build succeeds and critical routes are consistent; otherwise set OVERALL: NOT_READY and include the top failing errors."
+    },
+    {
+      "id": "security",
+      "role": "security-engineer",
+      "stageInstructions": "Perform a security review of the generated website code in web/. Check for: secret leakage patterns, unsafe logging of secrets, obvious injection risks (e.g., unsanitized HTML where relevant), and ensure no environment secrets are hardcoded. If you find issues, fix them. Do not add unnecessary complexity.",
+      "handoffSections": [
+        "Summary",
+        "FilesChanged",
+        "WhatWasImplemented",
+        "VerificationNotes",
+        "OpenQuestionsForNext",
+        "SECURITY_STATUS"
+      ],
+      "handoffContractText": "In SECURITY_STATUS, set exactly: SECURITY: READY if no high-risk issues are found; otherwise SECURITY: NOT_READY with the issues and recommended fixes."
+    }
+  ]
+}
+

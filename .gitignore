@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.turbo/
+.vercel/
+.env
+.env.*
+.DS_Store
+.cursor/workforce/**/worktrees/
